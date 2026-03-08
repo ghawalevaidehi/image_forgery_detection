@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>ForgeGuard — Enterprise Image Authenticity Platform</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@300;400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --navy:#0a0f1e;--navy2:#0d1526;--navy3:#111d32;--slate:#1a2740;--slate2:#243350;
+  --border:rgba(255,255,255,0.07);--border2:rgba(255,255,255,0.13);--border3:rgba(255,255,255,0.20);
+  --text:#f0f4ff;--text2:#c2d0e8;--text3:#6b80a0;--text-desc:#94a3b8;--text-body:#b8c8e0;
+  --gold:#c9a84c;--gold2:#e8c96a;--gold-g:rgba(201,168,76,0.12);
+  --teal:#2dd4bf;--teal-g:rgba(45,212,191,0.10);
+  --red:#f87171;--red-g:rgba(248,113,113,0.12);
+  --amber:#fbbf24;--amber-g:rgba(251,191,36,0.12);
+  --green:#34d399;--green-g:rgba(52,211,153,0.12);
+  --r:10px;--r2:16px;
+  --shadow:0 24px 64px rgba(0,0,0,0.5);
+  --t:0.2s cubic-bezier(0.4,0,0.2,1);
+}
+html{scroll-behavior:smooth}
+body{font-family:'Geist',sans-serif;background:var(--navy);color:var(--text);min-height:100vh;line-height:1.6;}
+.bg-orb{position:fixed;pointer-events:none;border-radius:50%;filter:blur(120px);opacity:0.12;z-index:0;}
+.bg-orb-1{width:600px;height:600px;background:#1e40af;top:-200px;right:-100px;}
+.bg-orb-2{width:400px;height:400px;background:#0f766e;bottom:0;left:-100px;}
+.bg-orb-3{width:300px;height:300px;background:#c9a84c;top:50%;left:50%;transform:translate(-50%,-50%);}
+nav{position:sticky;top:0;z-index:100;background:rgba(10,15,30,0.85);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-bottom:1px solid var(--border);}
+.nav-inner{max-width:1280px;margin:0 auto;padding:0 32px;height:64px;display:flex;align-items:center;justify-content:space-between;gap:24px;}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none;}
+.logo-mark{width:34px;height:34px;background:linear-gradient(135deg,var(--gold),var(--gold2));border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0;box-shadow:0 0 20px rgba(201,168,76,0.3);}
+.logo-name{font-family:'Instrument Serif',serif;font-size:1.25rem;color:var(--text);letter-spacing:-0.01em;}
+.logo-name span{color:var(--gold);}
+.nav-badge{font-family:'Geist Mono',monospace;font-size:0.6rem;letter-spacing:0.12em;padding:3px 10px;border-radius:100px;border:1px solid rgba(201,168,76,0.3);color:var(--gold);text-transform:uppercase;background:rgba(201,168,76,0.06);}
+.nav-links{display:flex;align-items:center;gap:24px;}
+.nav-link{font-size:0.85rem;color:var(--text2);text-decoration:none;transition:color var(--t);font-weight:500;}
+.nav-link:hover{color:var(--text2);}
+.nav-cta{padding:8px 20px;border-radius:8px;background:var(--gold);color:#0a0f1e;font-size:0.82rem;font-weight:600;border:none;cursor:pointer;transition:var(--t);font-family:'Geist',sans-serif;}
+.nav-cta:hover{background:var(--gold2);transform:translateY(-1px);}
+.page{position:relative;z-index:1;max-width:1280px;margin:0 auto;padding:0 32px;}
+.hero{padding:80px 0 60px;display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center;}
+.hero-eyebrow{display:inline-flex;align-items:center;gap:8px;font-family:'Geist Mono',monospace;font-size:0.68rem;letter-spacing:0.14em;color:var(--gold);text-transform:uppercase;padding:6px 14px;border-radius:100px;border:1px solid rgba(201,168,76,0.25);background:rgba(201,168,76,0.06);margin-bottom:24px;}
+.hero-eyebrow::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--gold);animation:pulse-dot 2s ease-in-out infinite;}
+@keyframes pulse-dot{0%,100%{opacity:1}50%{opacity:0.3}}
+.hero h1{font-family:'Instrument Serif',serif;font-size:clamp(2rem,3.2vw,3rem);line-height:1.12;letter-spacing:-0.025em;color:var(--text);margin-bottom:20px;white-space:nowrap;}
+.hero h1 em{font-style:italic;color:var(--gold);}.h1-accent{color:var(--gold);font-style:normal;}
+.hero-sub{font-size:1rem;color:#c8d8f0;font-weight:400;line-height:1.8;max-width:440px;margin-bottom:36px;}
+.hero-stats{display:flex;gap:32px;}
+.hero-stat-val{font-family:'Instrument Serif',serif;font-size:2rem;color:var(--text);letter-spacing:-0.02em;}
+.hero-stat-val span{color:var(--gold);}
+.hero-stat-lbl{font-size:0.78rem;color:var(--text-body);margin-top:2px;}
+.hero-card{background:var(--navy2);border:1px solid var(--border2);border-radius:var(--r2);overflow:hidden;box-shadow:var(--shadow);}
+.tabs{display:grid;grid-template-columns:1fr 1fr;border-bottom:1px solid var(--border);}
+.tab-btn{padding:16px 20px;background:transparent;border:none;cursor:pointer;transition:var(--t);display:flex;flex-direction:column;gap:3px;align-items:flex-start;border-right:1px solid var(--border);position:relative;}
+.tab-btn:last-child{border-right:none;}
+.tab-btn::after{content:'';position:absolute;bottom:0;left:0;right:0;height:2px;background:var(--gold);transform:scaleX(0);transition:var(--t);}
+.tab-btn.active::after{transform:scaleX(1);}
+.tab-btn.active{background:rgba(201,168,76,0.04);}
+.tab-name{font-size:0.82rem;font-weight:600;color:var(--text2);display:flex;align-items:center;gap:6px;transition:color var(--t);}
+.tab-btn.active .tab-name{color:var(--gold);}
+.tab-desc{font-size:0.7rem;color:var(--text-desc);text-align:left;}
+.tab-pill{font-family:'Geist Mono',monospace;font-size:0.55rem;padding:2px 6px;border-radius:3px;background:rgba(201,168,76,0.15);color:var(--gold);letter-spacing:0.06em;}
+.upload-area{padding:24px;}
+.drop-zone{border:1.5px dashed var(--border2);border-radius:var(--r);padding:36px 24px;text-align:center;cursor:pointer;transition:var(--t);background:var(--navy3);}
+.drop-zone:hover,.drop-zone.drag-over{border-color:var(--gold);background:rgba(201,168,76,0.03);}
+.drop-zone-icon{width:56px;height:56px;border-radius:14px;background:var(--slate);border:1px solid var(--border2);display:flex;align-items:center;justify-content:center;font-size:24px;margin:0 auto 16px;transition:var(--t);}
+.drop-zone:hover .drop-zone-icon{background:rgba(201,168,76,0.1);border-color:rgba(201,168,76,0.3);}
+.drop-zone-title{font-size:1rem;font-weight:600;color:var(--text);margin-bottom:6px;}
+.drop-zone-sub{font-size:0.78rem;color:var(--text-desc);margin-bottom:18px;}
+/* THE KEY FIX: file input overlays the button */
+.upload-btn-wrap{position:relative;display:inline-block;cursor:pointer;}
+.upload-btn-wrap input[type="file"]{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%;z-index:10;font-size:0;}
+.upload-btn{display:inline-flex;align-items:center;gap:8px;padding:10px 24px;border-radius:8px;background:var(--gold);color:#0a0f1e;font-family:'Geist',sans-serif;font-weight:600;font-size:0.82rem;border:none;pointer-events:none;}
+.upload-btn-wrap:hover .upload-btn{background:var(--gold2);}
+.drop-formats{display:flex;justify-content:center;gap:6px;margin-top:14px;}
+.format-tag{font-family:'Geist Mono',monospace;font-size:0.6rem;padding:3px 8px;border-radius:4px;border:1px solid var(--border);color:var(--text3);}
+.preview-state{display:none;padding:20px 24px;}
+.preview-header{display:flex;align-items:center;gap:14px;margin-bottom:18px;}
+.thumb-wrap{width:64px;height:64px;border-radius:10px;overflow:hidden;border:1px solid var(--border2);flex-shrink:0;}
+.thumb-wrap img{width:100%;height:100%;object-fit:cover;display:block;}
+.file-details{flex:1;min-width:0;}
+.file-details-name{font-size:0.85rem;font-weight:600;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.file-details-meta{display:flex;gap:12px;margin-top:4px;}
+.file-chip{font-family:'Geist Mono',monospace;font-size:0.65rem;color:var(--text3);}
+.change-btn{background:transparent;border:1px solid var(--border2);border-radius:6px;padding:6px 12px;color:var(--text2);font-size:0.75rem;cursor:pointer;transition:var(--t);font-family:'Geist',sans-serif;white-space:nowrap;}
+.change-btn:hover{border-color:var(--border3);color:var(--text2);}
+.analyze-btn{width:100%;padding:13px;border-radius:8px;background:linear-gradient(135deg,var(--gold),#b8860b);color:#0a0f1e;font-family:'Geist',sans-serif;font-weight:700;font-size:0.9rem;border:none;cursor:pointer;transition:var(--t);display:flex;align-items:center;justify-content:center;gap:10px;}
+.analyze-btn:hover:not(:disabled){transform:translateY(-2px);box-shadow:0 8px 32px rgba(201,168,76,0.35);}
+.analyze-btn:disabled{opacity:0.6;cursor:not-allowed;}
+.btn-spinner{width:16px;height:16px;border:2px solid rgba(10,15,30,0.3);border-top-color:#0a0f1e;border-radius:50%;animation:spin 0.7s linear infinite;display:none;}
+@keyframes spin{to{transform:rotate(360deg)}}
+.analyze-btn.loading .btn-spinner{display:block;}
+.analyze-btn.loading .btn-txt{display:none;}
+.scan-state{display:none;padding:28px 24px;text-align:center;}
+.scan-rings{position:relative;width:72px;height:72px;margin:0 auto 20px;}
+.scan-ring{position:absolute;inset:0;border-radius:50%;border:1.5px solid var(--gold);opacity:0;animation:ring-pulse 2s ease-out infinite;}
+.scan-ring:nth-child(2){animation-delay:0.6s;}
+.scan-ring:nth-child(3){animation-delay:1.2s;}
+.scan-center{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:20px;height:20px;border-radius:50%;background:var(--gold);box-shadow:0 0 16px var(--gold);}
+@keyframes ring-pulse{0%{transform:scale(0.4);opacity:0.8}100%{transform:scale(1.6);opacity:0}}
+.scan-label{font-family:'Geist Mono',monospace;font-size:0.72rem;letter-spacing:0.14em;color:var(--gold);text-transform:uppercase;margin-bottom:16px;}
+.scan-steps{display:flex;flex-direction:column;gap:7px;max-width:220px;margin:0 auto;}
+.scan-step{display:flex;align-items:center;gap:10px;font-size:0.75rem;color:var(--text-desc);font-family:'Geist Mono',monospace;transition:color 0.3s;}
+.scan-step.active{color:var(--text);}
+.scan-step.done{color:var(--teal);}
+.scan-dot{width:5px;height:5px;border-radius:50%;background:var(--text3);flex-shrink:0;transition:background 0.3s;}
+.scan-step.active .scan-dot{background:var(--gold);box-shadow:0 0 6px var(--gold);}
+.scan-step.done .scan-dot{background:var(--teal);}
+.results-wrap{display:none;}
+.verdict-strip{padding:20px 24px;border-top:1px solid var(--border);display:flex;align-items:center;gap:16px;position:relative;overflow:hidden;}
+.verdict-strip::before{content:'';position:absolute;inset:0;opacity:0.05;}
+.verdict-strip.authentic::before{background:var(--green);}
+.verdict-strip.ai_generated::before,.verdict-strip.forged::before,.verdict-strip.multiple::before{background:var(--red);}
+.verdict-strip.copy_move::before,.verdict-strip.splicing::before,.verdict-strip.inpainting::before{background:var(--amber);}
+.verdict-badge{width:48px;height:48px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0;border:1px solid var(--border2);}
+.verdict-strip.authentic .verdict-badge{background:var(--green-g);border-color:rgba(52,211,153,0.2);}
+.verdict-strip.ai_generated .verdict-badge,.verdict-strip.forged .verdict-badge,.verdict-strip.multiple .verdict-badge{background:var(--red-g);border-color:rgba(248,113,113,0.2);}
+.verdict-strip.copy_move .verdict-badge,.verdict-strip.splicing .verdict-badge,.verdict-strip.inpainting .verdict-badge{background:var(--amber-g);border-color:rgba(251,191,36,0.2);}
+.verdict-text{flex:1;}
+.verdict-title{font-size:1rem;font-weight:700;color:var(--text);margin-bottom:2px;}
+.verdict-sub{font-size:0.78rem;color:var(--text-body);line-height:1.55;}
+.verdict-pct{font-family:'Instrument Serif',serif;font-size:2.2rem;letter-spacing:-0.03em;flex-shrink:0;}
+.verdict-strip.authentic .verdict-title,.verdict-strip.authentic .verdict-pct{color:var(--green);}
+.verdict-strip.ai_generated .verdict-title,.verdict-strip.ai_generated .verdict-pct,.verdict-strip.forged .verdict-title,.verdict-strip.forged .verdict-pct,.verdict-strip.multiple .verdict-title,.verdict-strip.multiple .verdict-pct{color:var(--red);}
+.verdict-strip.copy_move .verdict-title,.verdict-strip.copy_move .verdict-pct,.verdict-strip.splicing .verdict-title,.verdict-strip.splicing .verdict-pct,.verdict-strip.inpainting .verdict-title,.verdict-strip.inpainting .verdict-pct{color:var(--amber);}
+.detail-panels{padding:0 24px 24px;display:flex;flex-direction:column;gap:14px;}
+.panel{background:var(--navy3);border:1px solid var(--border);border-radius:var(--r);overflow:hidden;}
+.panel-head{padding:12px 16px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;}
+.panel-title{font-family:'Geist Mono',monospace;font-size:0.65rem;letter-spacing:0.12em;color:var(--text3);text-transform:uppercase;}
+.panel-body{padding:14px 16px;}
+.score-row{display:flex;flex-direction:column;gap:9px;}
+.srow{display:flex;flex-direction:column;gap:4px;}
+.srow-top{display:flex;justify-content:space-between;}
+.srow-lbl{font-size:0.8rem;color:var(--text);}
+.srow-val{font-family:'Geist Mono',monospace;font-size:0.72rem;color:var(--text3);}
+.bar-track{height:4px;background:var(--slate);border-radius:100px;overflow:hidden;}
+.bar-fill{height:100%;border-radius:100px;width:0%;transition:width 1.1s cubic-bezier(0.4,0,0.2,1);}
+.sig-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;}
+.sig-card{background:var(--navy2);border:1px solid var(--border);border-radius:8px;padding:10px 12px;}
+.sig-name{font-family:'Geist Mono',monospace;font-size:0.58rem;color:var(--text3);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:6px;}
+.sig-val{font-size:1.1rem;font-weight:700;margin-bottom:4px;}
+.sig-bar{height:2px;background:var(--slate);border-radius:100px;overflow:hidden;}
+.sig-bar-fill{height:100%;border-radius:100px;width:0%;transition:width 1.3s cubic-bezier(0.4,0,0.2,1);}
+.model-card{background:var(--navy2);border:1px solid var(--border);border-radius:8px;padding:12px 14px;}
+.model-card+.model-card{margin-top:8px;}
+.mc-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;gap:8px;}
+.mc-id{font-family:'Geist Mono',monospace;font-size:0.65rem;color:var(--teal);word-break:break-all;}
+.mc-verdict{font-family:'Geist Mono',monospace;font-size:0.6rem;padding:2px 8px;border-radius:4px;white-space:nowrap;flex-shrink:0;}
+.mc-verdict.ai{background:var(--red-g);color:var(--red);}
+.mc-verdict.real{background:var(--green-g);color:var(--green);}
+.mc-scores{display:flex;gap:6px;}
+.mc-score{flex:1;background:var(--navy);border-radius:6px;padding:8px 10px;text-align:center;border:1px solid var(--border);}
+.mc-score-v{font-size:0.95rem;font-weight:700;}
+.mc-score-l{font-family:'Geist Mono',monospace;font-size:0.58rem;color:var(--text3);margin-top:2px;text-transform:uppercase;}
+.meta-table{display:flex;flex-direction:column;gap:1px;}
+.meta-row{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid var(--border);gap:12px;}
+.meta-row:last-child{border-bottom:none;}
+.meta-k{font-family:'Geist Mono',monospace;font-size:0.65rem;color:var(--text3);text-transform:uppercase;letter-spacing:0.05em;}
+.meta-v{font-size:0.8rem;color:var(--text2);text-align:right;word-break:break-all;}
+.meta-v.ok{color:var(--green);}
+.meta-v.warn{color:var(--amber);}
+.meta-v.bad{color:var(--red);}
+.rerun-row{padding:16px 24px;border-top:1px solid var(--border);display:flex;gap:8px;justify-content:flex-end;}
+.btn-sm{padding:8px 16px;border-radius:7px;font-size:0.78rem;font-family:'Geist',sans-serif;font-weight:500;cursor:pointer;transition:var(--t);}
+.btn-ghost{background:transparent;border:1px solid var(--border2);color:var(--text);}
+.btn-ghost:hover{background:var(--slate);border-color:var(--border3);}
+.btn-gold{background:var(--gold);border:none;color:#0a0f1e;font-weight:600;}
+.btn-gold:hover{background:var(--gold2);}
+.feature-strip{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--border);border:1px solid var(--border);border-radius:var(--r2);overflow:hidden;margin:64px 0;}
+.feature-item{background:var(--navy2);padding:28px 24px;}
+.feature-icon{font-size:1.6rem;margin-bottom:12px;}
+.feature-title{font-size:0.92rem;font-weight:600;color:var(--text);margin-bottom:6px;}
+.feature-desc{font-size:0.8rem;color:var(--text-desc);line-height:1.65;}
+.how-section{padding:0 0 64px;}
+.section-label{font-family:'Geist Mono',monospace;font-size:0.65rem;letter-spacing:0.14em;color:var(--gold);text-transform:uppercase;margin-bottom:12px;}
+.section-title{font-family:'Instrument Serif',serif;font-size:clamp(2rem,3.5vw,2.8rem);letter-spacing:-0.02em;color:var(--text);margin-bottom:14px;}
+.section-sub{font-size:0.97rem;color:var(--text-body);max-width:560px;line-height:1.8;font-weight:400;}
+.steps-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--border);border:1px solid var(--border);border-radius:var(--r2);overflow:hidden;margin-top:40px;}
+.step-card{background:var(--navy2);padding:32px 28px;position:relative;}
+.step-num{font-family:'Instrument Serif',serif;font-size:3rem;color:var(--border2);position:absolute;top:16px;right:20px;letter-spacing:-0.04em;}
+.step-icon{font-size:1.8rem;margin-bottom:14px;}
+.step-title{font-size:0.95rem;font-weight:600;color:var(--text);margin-bottom:8px;}
+.step-desc{font-size:0.82rem;color:var(--text-desc);line-height:1.7;}
+.types-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-top:40px;}
+.type-card{background:var(--navy2);border:1px solid var(--border);border-radius:var(--r2);padding:24px;transition:var(--t);}
+.type-card:hover{border-color:var(--border2);transform:translateY(-2px);}
+.type-icon{font-size:1.5rem;margin-bottom:10px;}
+.type-title{font-size:0.95rem;font-weight:600;color:var(--text);margin-bottom:6px;}
+.type-desc{font-size:0.82rem;color:var(--text-desc);line-height:1.7;}
+.type-signals{margin-top:12px;display:flex;flex-wrap:wrap;gap:5px;}
+.sig-tag{font-family:'Geist Mono',monospace;font-size:0.58rem;padding:3px 7px;border-radius:4px;border:1px solid var(--border2);color:var(--text3);letter-spacing:0.04em;}
+footer{border-top:1px solid var(--border);padding:32px 0;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;}
+.footer-logo{font-family:'Instrument Serif',serif;font-size:1.1rem;color:var(--text2);}
+.footer-logo span{color:var(--gold);}
+.footer-links{display:flex;gap:20px;}
+.footer-link{font-size:0.75rem;color:var(--text-desc);text-decoration:none;transition:color var(--t);}
+.footer-link:hover{color:var(--text2);}
+.footer-copy{font-size:0.72rem;color:var(--text3);opacity:0.7;}
+.fade-up{opacity:0;transform:translateY(20px);animation:fadeUp 0.6s forwards;}
+@keyframes fadeUp{to{opacity:1;transform:translateY(0)}}
+.d1{animation-delay:0.1s}.d2{animation-delay:0.2s}.d3{animation-delay:0.3s}.d4{animation-delay:0.4s}.d5{animation-delay:0.5s}
+@media(max-width:960px){.hero{grid-template-columns:1fr;gap:40px;}.hero-left{text-align:center;}.hero-sub{max-width:100%;margin:0 auto 36px;}.hero-stats{justify-content:center;}.feature-strip{grid-template-columns:repeat(2,1fr);}.steps-grid{grid-template-columns:1fr;}.types-grid{grid-template-columns:1fr;}}
+@media(max-width:600px){.page{padding:0 16px;}.nav-inner{padding:0 16px;}.nav-links{display:none;}.feature-strip{grid-template-columns:1fr;}.sig-grid{grid-template-columns:repeat(2,1fr);}}
+</style>
+</head>
+<body>
+<div class="bg-orb bg-orb-1"></div>
+<div class="bg-orb bg-orb-2"></div>
+<div class="bg-orb bg-orb-3"></div>
+<nav>
+  <div class="nav-inner">
+    <a class="logo" href="#">
+      <div class="logo-mark">🛡</div>
+      <span class="logo-name">Forge<span>Guard</span></span>
+    </a>
+    <div class="nav-links">
+      <a class="nav-link" href="#how-it-works">How it works</a>
+      <a class="nav-link" href="#forgery-types">Detection Types</a>
+      <a class="nav-link" href="#">API Docs</a>
+    </div>
+    <span class="nav-badge">v2.0</span>
+  </div>
+</nav>
+<div class="page">
+  <section class="hero">
+    <div class="hero-left fade-up">
+      <div class="hero-eyebrow">AI-Powered Forensics Platform</div>
+      <h1>Is this image <span class="h1-accent">authentic?</span></h1>
+      <p class="hero-sub">ForgeGuard combines deep learning ensembles with classical forensics to detect AI-generated images, copy-move tampering, splicing, and inpainting — in seconds.</p>
+      <div class="hero-stats">
+        <div><div class="hero-stat-val">99<span>%</span></div><div class="hero-stat-lbl">DL Accuracy</div></div>
+        <div><div class="hero-stat-val">4</div><div class="hero-stat-lbl">Forgery Categories</div></div>
+        <div><div class="hero-stat-val">11</div><div class="hero-stat-lbl">CV Signal Types</div></div>
+      </div>
+    </div>
+    <div class="hero-card fade-up d3">
+      <div class="tabs">
+        <button class="tab-btn active" id="tab-dl" onclick="selectTab('dl')">
+          <span class="tab-name">🧠 Deep Learning <span class="tab-pill">BEST</span></span>
+          <span class="tab-desc">AI-generated image detection</span>
+        </button>
+        <button class="tab-btn" id="tab-cv" onclick="selectTab('cv')">
+          <span class="tab-name">🔬 Computer Vision</span>
+          <span class="tab-desc">Tampering &amp; forgery detection</span>
+        </button>
+      </div>
+      <div class="upload-area" id="upload-area">
+        <div class="drop-zone" id="drop-zone">
+          <div class="drop-zone-icon">📁</div>
+          <p class="drop-zone-title">Drop image here or browse</p>
+          <p class="drop-zone-sub">Drag &amp; drop your image for instant analysis</p>
+          <div class="upload-btn-wrap">
+            <input type="file" id="file-input" accept="image/jpeg,image/jpg,image/png,image/webp"/>
+            <div class="upload-btn">↑ &nbsp;Choose File</div>
+          </div>
+          <div class="drop-formats">
+            <span class="format-tag">JPEG</span>
+            <span class="format-tag">PNG</span>
+            <span class="format-tag">WEBP</span>
+            <span class="format-tag">Max 20MB</span>
+          </div>
+        </div>
+      </div>
+      <div class="preview-state" id="preview-state">
+        <div class="preview-header">
+          <div class="thumb-wrap"><img id="thumb" src="" alt=""/></div>
+          <div class="file-details">
+            <div class="file-details-name" id="fname">—</div>
+            <div class="file-details-meta">
+              <span class="file-chip" id="fsize">—</span>
+              <span class="file-chip" id="ftype">—</span>
+            </div>
+          </div>
+          <button class="change-btn" onclick="resetUpload()">Change</button>
+        </div>
+        <button class="analyze-btn" id="analyze-btn">
+          <div class="btn-spinner"></div>
+          <span class="btn-txt">▶ &nbsp;Run Analysis</span>
+        </button>
+      </div>
+      <div class="scan-state" id="scan-state">
+        <div class="scan-rings">
+          <div class="scan-ring"></div><div class="scan-ring"></div><div class="scan-ring"></div>
+          <div class="scan-center"></div>
+        </div>
+        <p class="scan-label">Analyzing Image</p>
+        <div class="scan-steps">
+          <div class="scan-step" id="ss0"><div class="scan-dot"></div>Loading image data</div>
+          <div class="scan-step" id="ss1"><div class="scan-dot"></div>Running detection models</div>
+          <div class="scan-step" id="ss2"><div class="scan-dot"></div>Analyzing signal patterns</div>
+          <div class="scan-step" id="ss3"><div class="scan-dot"></div>Computing confidence scores</div>
+          <div class="scan-step" id="ss4"><div class="scan-dot"></div>Generating forensic report</div>
+        </div>
+      </div>
+      <div class="results-wrap" id="results-wrap">
+        <div class="verdict-strip" id="verdict-strip">
+          <div class="verdict-badge" id="v-icon">—</div>
+          <div class="verdict-text">
+            <div class="verdict-title" id="v-title">—</div>
+            <div class="verdict-sub" id="v-sub">—</div>
+          </div>
+          <div class="verdict-pct" id="v-pct">—</div>
+        </div>
+        <div class="detail-panels" id="detail-panels"></div>
+        <div class="rerun-row">
+          <button class="btn-sm btn-ghost" onclick="resetAll()">🔄 New Image</button>
+          <button class="btn-sm btn-gold" onclick="runAnalysis()">↩ Re-run</button>
+        </div>
+      </div>
+    </div>
+  </section>
+  <div class="feature-strip fade-up d4">
+    <div class="feature-item"><div class="feature-icon">🤖</div><div class="feature-title">AI Image Detection</div><div class="feature-desc">SigLIP2 ensemble trained on Midjourney, DALL-E 3, Flux.1, SD 3.5 and GPT-4o images.</div></div>
+    <div class="feature-item"><div class="feature-icon">✂️</div><div class="feature-title">Copy-Move Forensics</div><div class="feature-desc">SIFT keypoint matching with RANSAC to detect cloned regions within an image.</div></div>
+    <div class="feature-item"><div class="feature-icon">🧩</div><div class="feature-title">Splicing Detection</div><div class="feature-desc">JPEG ghost analysis and noise inconsistency mapping to find composite images.</div></div>
+    <div class="feature-item"><div class="feature-icon">🎨</div><div class="feature-title">Inpainting Detection</div><div class="feature-desc">Texture repetition and over-smooth region analysis to locate AI-filled areas.</div></div>
+  </div>
+  <section class="how-section" id="how-it-works" style="scroll-margin-top:80px">
+    <div class="section-label">Process</div>
+    <h2 class="section-title">How ForgeGuard Works</h2>
+    <p class="section-sub">A two-engine hybrid approach combining state-of-the-art deep learning with classical digital forensics.</p>
+    <div class="steps-grid">
+      <div class="step-card"><div class="step-num">01</div><div class="step-icon">📤</div><div class="step-title">Upload Image</div><div class="step-desc">Submit any JPEG, PNG or WEBP image up to 20MB. Images are processed locally and never stored on our servers.</div></div>
+      <div class="step-card"><div class="step-num">02</div><div class="step-icon">⚙️</div><div class="step-title">Dual Engine Analysis</div><div class="step-desc">The Deep Learning engine runs a SigLIP2 ensemble simultaneously with the CV engine's 11-signal forensic scan including ELA, DCT, SIFT, and JPEG ghost analysis.</div></div>
+      <div class="step-card"><div class="step-num">03</div><div class="step-icon">📊</div><div class="step-title">Forensic Report</div><div class="step-desc">Receive a comprehensive report with per-signal scores, forgery type classification, confidence percentages, and EXIF metadata analysis.</div></div>
+    </div>
+  </section>
+  <section class="how-section" id="forgery-types" style="scroll-margin-top:80px">
+    <div class="section-label">Detection Capabilities</div>
+    <h2 class="section-title">What We Detect</h2>
+    <p class="section-sub">ForgeGuard classifies images into four distinct forgery categories, each with dedicated detection algorithms.</p>
+    <div class="types-grid">
+      <div class="type-card"><div class="type-icon">🤖</div><div class="type-title">AI Generated</div><div class="type-desc">Fully synthetic images created by diffusion models, GANs, or vision models. Detected via ELA uniformity, DCT frequency analysis, and deep learning ensemble scoring.</div><div class="type-signals"><span class="sig-tag">ELA</span><span class="sig-tag">DCT FREQ</span><span class="sig-tag">SIGLIP2</span><span class="sig-tag">COLOR STATS</span><span class="sig-tag">METADATA</span></div></div>
+      <div class="type-card"><div class="type-icon">✂️</div><div class="type-title">Copy-Move Forgery</div><div class="type-desc">A region from within the same image is copied and pasted elsewhere to conceal or duplicate objects. Detected via SIFT keypoint matching and DCT block similarity.</div><div class="type-signals"><span class="sig-tag">SIFT+RANSAC</span><span class="sig-tag">DCT BLOCKS</span><span class="sig-tag">HASH MATCH</span></div></div>
+      <div class="type-card"><div class="type-icon">🧩</div><div class="type-title">Image Splicing</div><div class="type-desc">Content from a different source image is composited into the target. Noise inconsistency, chrominance variance, and JPEG ghost artifacts reveal the composite origin.</div><div class="type-signals"><span class="sig-tag">JPEG GHOST</span><span class="sig-tag">NOISE MAP</span><span class="sig-tag">ILLUMINATION</span><span class="sig-tag">EDGE SEAM</span></div></div>
+      <div class="type-card"><div class="type-icon">🎨</div><div class="type-title">Inpainting / Removal</div><div class="type-desc">Objects erased and background synthetically filled using AI inpainting. Detected via texture repetition mapping, over-smooth region detection, and gradient discontinuity analysis.</div><div class="type-signals"><span class="sig-tag">TEXTURE REP</span><span class="sig-tag">OVER-SMOOTH</span><span class="sig-tag">GRAD DISC</span></div></div>
+    </div>
+  </section>
+  <footer>
+    <div class="footer-logo">Forge<span>Guard</span></div>
+    <div class="footer-links">
+      <a class="footer-link" href="#">Privacy Policy</a>
+      <a class="footer-link" href="#">Terms of Service</a>
+      <a class="footer-link" href="#">API Documentation</a>
+      <a class="footer-link" href="#">Contact</a>
+    </div>
+    <div class="footer-copy">© 2025 ForgeGuard. All rights reserved.</div>
+  </footer>
+</div>
+<script>
+const API='https://please-loops-acute-frequencies.trycloudflare.com';
+// const API='http://localhost:8000';
+// Set this to your FORGEGUARD_API_KEY value if you enabled auth in .env
+// Leave empty string '' to disable (matches server default)
+const API_KEY='nikhilawesome';
+let currentFile=null,currentTab='dl';
+
+function selectTab(t){
+  currentTab=t;
+  document.getElementById('tab-dl').classList.toggle('active',t==='dl');
+  document.getElementById('tab-cv').classList.toggle('active',t==='cv');
+}
+
+const fileInput=document.getElementById('file-input');
+const dropZone=document.getElementById('drop-zone');
+
+fileInput.addEventListener('change',function(){
+  if(this.files&&this.files[0]) handleFile(this.files[0]);
+});
+dropZone.addEventListener('dragover',function(e){e.preventDefault();this.classList.add('drag-over');});
+dropZone.addEventListener('dragleave',function(){this.classList.remove('drag-over');});
+dropZone.addEventListener('drop',function(e){
+  e.preventDefault();this.classList.remove('drag-over');
+  if(e.dataTransfer.files[0]) handleFile(e.dataTransfer.files[0]);
+});
+
+function handleFile(file){
+  console.log('[ForgeGuard] File loaded:', file.name, file.type, file.size);
+  if(!file.type.match(/image\/(jpeg|jpg|png|webp)/i)){alert('Please upload a JPEG, PNG, or WEBP image.');return;}
+  if(file.size>20*1024*1024){alert('File too large. Maximum 20MB.');return;}
+  currentFile=file;
+  var reader=new FileReader();
+  reader.onload=function(e){document.getElementById('thumb').src=e.target.result;};
+  reader.readAsDataURL(file);
+  document.getElementById('fname').textContent=file.name;
+  document.getElementById('fsize').textContent=fmtBytes(file.size);
+  document.getElementById('ftype').textContent=file.type.split('/')[1].toUpperCase();
+  setVisible('upload-area',false);
+  setVisible('preview-state',true);
+  setVisible('scan-state',false);
+  setVisible('results-wrap',false);
+  resetBtn();
+}
+
+async function runAnalysis(){
+  if(!currentFile)return;
+  var btn=document.getElementById('analyze-btn');
+  btn.disabled=true;btn.classList.add('loading');
+  setVisible('preview-state',false);
+  setVisible('results-wrap',false);
+  setVisible('scan-state',true);
+  animateSteps();
+  try{
+    var form=new FormData();
+    form.append('file',currentFile);
+    form.append('technique',currentTab);
+    console.log('[ForgeGuard] Calling API:', API+'/detect', 'technique:', currentTab);
+    var headers={};
+    if(API_KEY){headers['X-API-Key']=API_KEY;}
+    var res=await fetch(API+'/detect',{method:'POST',body:form,headers:headers});
+    if(!res.ok){var e=await res.json().catch(function(){return{};});throw new Error(e.detail||'HTTP '+res.status);}
+    var data=await res.json();
+    await sleep(400);
+    setVisible('scan-state',false);
+    renderResults(data);
+  }catch(err){
+    console.error('[ForgeGuard] API error:', err);
+    setVisible('scan-state',false);
+    setVisible('preview-state',true);
+    resetBtn();
+    alert('Error: '+err.message+'\n\nMake sure the backend is running at localhost:8000');
+  }
+}
+
+function renderResults(data){
+  var isDL=data.technique==='dl';
+  var vKey,vTitle,vSub,vIcon;
+  if(isDL){
+    vKey=data.prediction==='ai_generated'?'ai_generated':'authentic';
+    vIcon=vKey==='ai_generated'?'🤖':'✅';
+    vTitle=vKey==='ai_generated'?'AI Generated':'Likely Authentic';
+    vSub=vKey==='ai_generated'?'Deep learning ensemble detected strong AI-generation signals.':'No strong AI-generation signals detected by the ensemble.';
+  }else{
+    var ft=data.forgery_type||(data.prediction==='forged'?'forged':'authentic');
+    vKey=ft;
+    var icons={authentic:'✅',ai_generated:'🤖',copy_move:'✂️',splicing:'🧩',inpainting:'🎨',multiple:'⚠️',forged:'⚠️'};
+    var titles={authentic:'Authentic',ai_generated:'AI Generated',copy_move:'Copy-Move Forgery',splicing:'Image Splicing',inpainting:'Inpainting Detected',multiple:'Multiple Forgeries',forged:'Forged'};
+    vIcon=icons[ft]||'❓';vTitle=titles[ft]||ft;
+    vSub=data.forgery_type_descriptions&&data.forgery_type_descriptions[ft]?data.forgery_type_descriptions[ft]:'';
+  }
+  var strip=document.getElementById('verdict-strip');
+  strip.className='verdict-strip '+vKey;
+  document.getElementById('v-icon').textContent=vIcon;
+  document.getElementById('v-title').textContent=vTitle;
+  document.getElementById('v-sub').textContent=vSub;
+  document.getElementById('v-pct').textContent=pct(data.confidence);
+  var panels=document.getElementById('detail-panels');
+  panels.innerHTML='';
+  if(isDL){
+    panels.appendChild(buildBarPanel('Confidence Scores',[
+      {lbl:'🤖 AI Generated',val:data.scores&&data.scores.ai_generated!=null?data.scores.ai_generated:0,bad:true},
+      {lbl:'✅ Real / Human',val:data.scores&&data.scores.real!=null?data.scores.real:0,bad:false}
+    ]));
+    if(data.ensemble_details)panels.appendChild(buildEnsemblePanel(data.ensemble_details));
+  }else{
+    var ts=data.type_scores||{};
+    panels.appendChild(buildBarPanel('Forgery Type Scores',[
+      {lbl:'🤖 AI Generated',val:ts.ai_generated||0,bad:true},
+      {lbl:'✂️ Copy-Move',val:ts.copy_move||0,bad:true},
+      {lbl:'🧩 Splicing',val:ts.splicing||0,bad:true},
+      {lbl:'🎨 Inpainting',val:ts.inpainting||0,bad:true}
+    ]));
+    if(data.scores)panels.appendChild(buildSignalPanel(data.scores));
+  }
+  panels.appendChild(buildMetaPanel(data));
+  setVisible('results-wrap',true);
+  requestAnimationFrame(function(){
+    setTimeout(function(){
+      document.querySelectorAll('.bar-fill[data-w]').forEach(function(el){el.style.width=el.dataset.w+'%';});
+      document.querySelectorAll('.sig-bar-fill[data-w]').forEach(function(el){el.style.width=el.dataset.w+'%';});
+    },80);
+  });
+}
+
+function buildBarPanel(title,items){
+  var p=mkPanel(title),wrap=mkEl('div','score-row');
+  items.forEach(function(item){
+    var w=Math.round((item.val||0)*100);
+    var c=item.bad?badColor(item.val):goodColor(item.val);
+    var row=mkEl('div','srow');
+    row.innerHTML='<div class="srow-top"><span class="srow-lbl">'+item.lbl+'</span><span class="srow-val">'+w+'%</span></div><div class="bar-track"><div class="bar-fill" data-w="'+w+'" style="background:'+c+'"></div></div>';
+    wrap.appendChild(row);
+  });
+  p.querySelector('.panel-body').appendChild(wrap);
+  return p;
+}
+
+function buildEnsemblePanel(ensemble){
+  var p=mkPanel('Model Breakdown');
+  var body=p.querySelector('.panel-body');
+  Object.entries(ensemble).forEach(function(entry){
+    var key=entry[0],m=entry[1];
+    var isAI=m.prediction&&!['real','authentic','Real_Image','hum','human'].some(function(k){return m.prediction.toLowerCase().indexOf(k.toLowerCase())>=0;});
+    var scores='';
+    if(m.all_scores){
+      Object.entries(m.all_scores).forEach(function(se){
+        scores+='<div class="mc-score"><div class="mc-score-v" style="color:'+badColor(se[1])+'">'+pct(se[1])+'</div><div class="mc-score-l">'+se[0]+'</div></div>';
+      });
+    }
+    var card=mkEl('div','model-card');
+    card.innerHTML='<div class="mc-header"><span class="mc-id">'+(m.model_id||key)+'</span><span class="mc-verdict '+(isAI?'ai':'real')+'">'+(m.prediction||'—')+'</span></div><div class="mc-scores"><div class="mc-score"><div class="mc-score-v" style="color:'+badColor(m.ai_confidence)+'">'+pct(m.ai_confidence)+'</div><div class="mc-score-l">AI Conf</div></div>'+scores+'</div>';
+    body.appendChild(card);
+  });
+  return p;
+}
+
+function buildSignalPanel(scores){
+  var p=mkPanel('Signal Analysis');
+  var grid=mkEl('div','sig-grid');
+  var keys=Object.keys(scores).filter(function(k){return k.indexOf('signal_')===0;});
+  if(!keys.length){p.querySelector('.panel-body').textContent='No signal data.';return p;}
+  keys.forEach(function(key){
+    var name=key.replace('signal_','').replace(/_/g,' ');
+    var val=scores[key]||0;
+    var w=Math.round(val*100);
+    var c=sigColor(val);
+    var card=mkEl('div','sig-card');
+    card.innerHTML='<div class="sig-name">'+name+'</div><div class="sig-val" style="color:'+c+'">'+w+'%</div><div class="sig-bar"><div class="sig-bar-fill" data-w="'+w+'" style="background:'+c+'"></div></div>';
+    grid.appendChild(card);
+  });
+  p.querySelector('.panel-body').appendChild(grid);
+  return p;
+}
+
+function buildMetaPanel(data){
+  var p=mkPanel('Image Metadata');
+  var table=mkEl('div','meta-table');
+  var rows=[
+    {k:'Filename',v:data.filename||'—',c:''},
+    {k:'MD5',v:data.md5?data.md5.substring(0,20)+'…':'—',c:''},
+    {k:'Engine',v:data.technique==='dl'?'Deep Learning Ensemble':'Computer Vision',c:''},
+    {k:'Model',v:data.model||'—',c:''}
+  ];
+  var meta=data.signals&&data.signals.metadata;
+  if(meta){
+    if(meta.camera)rows.push({k:'Camera',v:meta.camera,c:meta.camera==='missing'?'warn':'ok'});
+    if(meta.exif)rows.push({k:'EXIF Data',v:meta.exif,c:meta.exif==='absent'?'warn':'ok'});
+    if(meta.ai_software)rows.push({k:'AI Software',v:meta.ai_software,c:'bad'});
+    if(meta.sd_params)rows.push({k:'SD Params',v:'Present — AI image!',c:'bad'});
+    if(meta.suspicious_signals!=null)rows.push({k:'Suspicious Signals',v:String(meta.suspicious_signals),c:meta.suspicious_signals>3?'bad':meta.suspicious_signals>1?'warn':'ok'});
+  }
+  rows.forEach(function(r){
+    var row=mkEl('div','meta-row');
+    row.innerHTML='<span class="meta-k">'+r.k+'</span><span class="meta-v '+r.c+'">'+r.v+'</span>';
+    table.appendChild(row);
+  });
+  p.querySelector('.panel-body').appendChild(table);
+  return p;
+}
+
+var stepInterval=null;
+function animateSteps(){
+  clearInterval(stepInterval);
+  var ids=['ss0','ss1','ss2','ss3','ss4'];
+  ids.forEach(function(id){var el=document.getElementById(id);el.classList.remove('active','done');});
+  var i=0;
+  stepInterval=setInterval(function(){
+    if(i>0)document.getElementById(ids[i-1]).classList.replace('active','done');
+    if(i<ids.length){document.getElementById(ids[i]).classList.add('active');i++;}
+    else clearInterval(stepInterval);
+  },520);
+}
+
+function resetUpload(){
+  currentFile=null;
+  document.getElementById('file-input').value='';
+  setVisible('upload-area',true);
+  setVisible('preview-state',false);
+  setVisible('scan-state',false);
+  setVisible('results-wrap',false);
+  resetBtn();
+}
+function resetAll(){resetUpload();}
+function resetBtn(){var btn=document.getElementById('analyze-btn');btn.disabled=false;btn.classList.remove('loading');}
+function mkPanel(title){var p=document.createElement('div');p.className='panel';p.innerHTML='<div class="panel-head"><span class="panel-title">'+title+'</span></div><div class="panel-body"></div>';return p;}
+function mkEl(tag,cls){var e=document.createElement(tag);e.className=cls;return e;}
+function setVisible(id,show){
+  var el=document.getElementById(id);if(!el)return;
+  // Must explicitly set 'block' because CSS default for these elements is 'none'
+  if(show){el.style.display='block';}else{el.style.display='none';}
+}
+function pct(v){return v!=null?Math.round(v*100)+'%':'—';}
+function fmtBytes(b){if(b<1024)return b+'B';if(b<1048576)return (b/1024).toFixed(1)+'KB';return (b/1048576).toFixed(1)+'MB';}
+function badColor(v){if(v>0.65)return'var(--red)';if(v>0.40)return'var(--amber)';return'var(--green)';}
+function goodColor(v){if(v>0.65)return'var(--green)';if(v>0.40)return'var(--teal)';return'var(--red)';}
+function sigColor(v){if(v>0.60)return'var(--red)';if(v>0.38)return'var(--amber)';return'var(--green)';}
+function sleep(ms){return new Promise(function(r){setTimeout(r,ms);});}
+
+setVisible('preview-state',false);
+setVisible('scan-state',false);
+setVisible('results-wrap',false);
+
+// Bind analyze button via addEventListener (more reliable than onclick attr)
+document.getElementById('analyze-btn').addEventListener('click', function(){
+  runAnalysis();
+});
+</script>
+</body>
+</html>
